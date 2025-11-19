@@ -31,7 +31,7 @@ export default function Home() {
           <h1 className="text-4xl font-headline font-bold tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl">
             Effortless Elegance, Unforgettable Events
           </h1>
-          <p className="max-w-[700px] mx-auto text-lg md:text-xl text-primary-foreground/90">
+          <p className="max-w-[700px] mx-auto text-lg md:text-xl text-white/90">
             CaterEase offers premium catering and venue solutions tailored to make your special occasions perfect.
           </p>
           <Link href="/book">
