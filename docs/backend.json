@@ -1,0 +1,174 @@
+{
+  "entities": {
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user of the CaterEase application.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the User entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The user's full name."
+        },
+        "email": {
+          "type": "string",
+          "description": "The user's email address.",
+          "format": "email"
+        },
+        "phone": {
+          "type": "string",
+          "description": "The user's phone number."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "email",
+        "phone"
+      ]
+    },
+    "Booking": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Booking",
+      "type": "object",
+      "description": "Represents a booking made by a user for catering or auditorium services.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Booking entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N Booking)"
+        },
+        "serviceType": {
+          "type": "string",
+          "description": "The type of service booked (catering or auditorium)."
+        },
+        "date": {
+          "type": "string",
+          "description": "The date of the booking.",
+          "format": "date-time"
+        },
+        "time": {
+          "type": "string",
+          "description": "The time of the booking."
+        },
+        "numberOfPeople": {
+          "type": "number",
+          "description": "The number of people the booking is for."
+        },
+        "status": {
+          "type": "string",
+          "description": "The status of the booking (e.g., pending, confirmed, cancelled)."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "serviceType",
+        "date",
+        "time",
+        "numberOfPeople",
+        "status"
+      ]
+    },
+    "CateringStaff": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "CateringStaff",
+      "type": "object",
+      "description": "Represents a member of the catering staff.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the CateringStaff entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the catering staff member."
+        },
+        "availability": {
+          "type": "string",
+          "description": "The availability schedule of the catering staff member."
+        },
+        "skillLevel": {
+          "type": "string",
+          "description": "The skill level of the catering staff member."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "availability",
+        "skillLevel"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores user profiles. Path-based ownership ensures only the authenticated user can access their own profile.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/bookings/{bookingId}",
+        "definition": {
+          "entityName": "Booking",
+          "schema": {
+            "$ref": "#/backend/entities/Booking"
+          },
+          "description": "Stores bookings made by a specific user. This hierarchical path establishes clear ownership, making security rules straightforward.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            },
+            {
+              "name": "bookingId",
+              "description": "The unique identifier for the booking."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/catering_staff/{staffId}",
+        "definition": {
+          "entityName": "CateringStaff",
+          "schema": {
+            "$ref": "#/backend/entities/CateringStaff"
+          },
+          "description": "Stores information about catering staff members. This collection is separate from user data to enforce different security rules (e.g., admin-only access).",
+          "params": [
+            {
+              "name": "staffId",
+              "description": "The unique identifier for the catering staff member."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore data structure is designed to support the CaterEase application, focusing on user management and booking services (catering/auditorium). It prioritizes authorization independence and clear security rules.\n\n*   `/users/{userId}`: Stores user profiles.  Path-based ownership ensures only the authenticated user can access their own profile. This provides Authorization Independence because no other documents need to be checked to determine ownership.\n*   `/users/{userId}/bookings/{bookingId}`: Stores bookings made by a specific user. This hierarchical path establishes clear ownership, making security rules straightforward. Since the booking documents are located under the user's document, authorization independence is achieved because the security rules only need to check `request.auth.uid` against the `{userId}`.\n*   `/catering_staff/{staffId}`: Stores information about catering staff members.  This collection is separate from user data to enforce different security rules (e.g., admin-only access). This structural segregation ensures that listing catering staff is not constrained by user-specific access rules, satisfying the QAP.\n\nThis structure is horizontally scalable and supports the core features of CaterEase, including managing user data and booking services."
+  }
+}
