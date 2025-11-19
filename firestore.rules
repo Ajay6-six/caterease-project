@@ -4,16 +4,22 @@
  * Core Philosophy:
  * This ruleset enforces a strict user-ownership model for user profiles and bookings,
  * ensuring that only authenticated users can access their own data. Access to catering staff
- * information is denied for now, pending definition of an admin role.
+ * information is denied for now, pending definition of an admin role. Public write access
+ * is granted for creating new bookings and contact messages.
  *
  * Data Structure:
  * - /users/{userId}: Stores user profiles.
  * - /users/{userId}/bookings/{bookingId}: Stores bookings made by a specific user.
  * - /catering_staff/{staffId}: Stores catering staff information.
+ * - /bookings/{bookingId}: Stores all bookings.
+ * - /messages/{messageId}: Stores all contact messages.
  *
  * Key Security Decisions:
  * - Users can only read and write their own profile data.
  * - Users can only read and write bookings associated with their user ID.
+ * - Anyone can create a new booking in the top-level /bookings collection.
+ * - Anyone can create a new message in the top-level /messages collection.
+ * - Reading, updating, or deleting from /bookings and /messages is denied to prevent data tampering.
  * - Listing of the /catering_staff collection is denied pending further clarification.
  * - No schema validation is performed, adhering to the prototyping philosophy.
  *
@@ -71,6 +77,30 @@ service cloud.firestore {
       allow create: if isSignedIn() && isOwner(userId);
       allow update: if isSignedIn() && isOwner(userId);
       allow delete: if isSignedIn() && isOwner(userId);
+    }
+    
+    /**
+     * @description Allows anyone to create a booking. Read, update, and delete are disallowed.
+     * @path /bookings/{bookingId}
+     * @allow (create) - Anyone can create a booking document.
+     * @deny (get, list, update, delete) - No one can read, list, update, or delete bookings from this collection.
+     * @principle Enables public form submissions while protecting data.
+     */
+    match /bookings/{bookingId} {
+      allow create: if true;
+      allow read, update, delete: if false;
+    }
+
+    /**
+     * @description Allows anyone to send a message. Read, update, and delete are disallowed.
+     * @path /messages/{messageId}
+     * @allow (create) - Anyone can create a message document.
+     * @deny (get, list, update, delete) - No one can read, list, update, or delete messages from this collection.
+     * @principle Enables public contact form submissions while protecting data.
+     */
+    match /messages/{messageId} {
+      allow create: if true;
+      allow read, update, delete: if false;
     }
 
     /**

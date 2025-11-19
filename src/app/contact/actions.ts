@@ -1,6 +1,8 @@
 "use server";
 
 import { z } from "zod";
+import { initializeFirebase } from "@/firebase";
+import { addDoc, collection } from "firebase/firestore";
 
 const contactFormSchema = z.object({
   name: z.string().min(2),
@@ -9,18 +11,23 @@ const contactFormSchema = z.object({
   message: z.string().min(10),
 });
 
-// This is a mock function. In a real app, this might send an email or save to a CRM.
 async function processContactMessage(data: z.infer<typeof contactFormSchema>) {
-  console.log("Processing contact message:", data);
-  // Simulate network delay
-  await new Promise(resolve => setTimeout(resolve, 1000));
+  const { firestore } = initializeFirebase();
+  const messagesCollection = collection(firestore, 'messages');
 
-  // Simulate a potential failure
-  if (data.email.includes("fail")) {
-    throw new Error("Could not send message. Please try again later.");
+  try {
+    await addDoc(messagesCollection, {
+      ...data,
+      createdAt: new Date().toISOString(),
+    });
+    return { success: true };
+  } catch (error) {
+    console.error("Firebase error:", error);
+    if (error instanceof Error && error.message.includes("permission-denied")) {
+        throw new Error("You do not have permission to perform this action.");
+    }
+    throw new Error("An error occurred while sending your message.");
   }
-
-  return { success: true };
 }
 
 export async function handleContactMessage(data: unknown) {

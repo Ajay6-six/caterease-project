@@ -15,6 +15,7 @@ CaterEase is a modern, fictional web application for a premium catering and even
 This project is built with a modern, component-based architecture using the following technologies:
 
 - **Framework:** [Next.js](https://nextjs.org/) (App Router)
+- **Database:** [Firebase Firestore](https://firebase.google.com/docs/firestore)
 - **Language:** [TypeScript](https://www.typescriptlang.org/)
 - **Styling:** [Tailwind CSS](https://tailwindcss.com/)
 - **UI Components:** [ShadCN UI](https://ui.shadcn.com/)

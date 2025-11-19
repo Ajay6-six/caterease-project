@@ -77,6 +77,43 @@
         "status"
       ]
     },
+    "Message": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Message",
+      "type": "object",
+      "description": "Represents a contact message sent by a user.",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The sender's name."
+        },
+        "email": {
+          "type": "string",
+          "description": "The sender's email address.",
+          "format": "email"
+        },
+        "subject": {
+          "type": "string",
+          "description": "The subject of the message."
+        },
+        "message": {
+          "type": "string",
+          "description": "The content of the message."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "The timestamp when the message was created.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "name",
+        "email",
+        "subject",
+        "message",
+        "createdAt"
+      ]
+    },
     "CateringStaff": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "CateringStaff",
@@ -153,6 +190,38 @@
         }
       },
       {
+        "path": "/bookings/{bookingId}",
+        "definition": {
+          "entityName": "Booking",
+          "schema": {
+            "$ref": "#/backend/entities/Booking"
+          },
+          "description": "Stores all bookings. Access is public for creation.",
+          "params": [
+            {
+              "name": "bookingId",
+              "description": "The unique identifier for the booking."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/messages/{messageId}",
+        "definition": {
+          "entityName": "Message",
+          "schema": {
+            "$ref": "#/backend/entities/Message"
+          },
+          "description": "Stores contact messages. Publicly writable.",
+          "params": [
+            {
+              "name": "messageId",
+              "description": "The unique identifier for the message."
+            }
+          ]
+        }
+      },
+      {
         "path": "/catering_staff/{staffId}",
         "definition": {
           "entityName": "CateringStaff",
@@ -169,6 +238,6 @@
         }
       }
     ],
-    "reasoning": "The Firestore data structure is designed to support the CaterEase application, focusing on user management and booking services (catering/auditorium). It prioritizes authorization independence and clear security rules.\n\n*   `/users/{userId}`: Stores user profiles.  Path-based ownership ensures only the authenticated user can access their own profile. This provides Authorization Independence because no other documents need to be checked to determine ownership.\n*   `/users/{userId}/bookings/{bookingId}`: Stores bookings made by a specific user. This hierarchical path establishes clear ownership, making security rules straightforward. Since the booking documents are located under the user's document, authorization independence is achieved because the security rules only need to check `request.auth.uid` against the `{userId}`.\n*   `/catering_staff/{staffId}`: Stores information about catering staff members.  This collection is separate from user data to enforce different security rules (e.g., admin-only access). This structural segregation ensures that listing catering staff is not constrained by user-specific access rules, satisfying the QAP.\n\nThis structure is horizontally scalable and supports the core features of CaterEase, including managing user data and booking services."
+    "reasoning": "The Firestore data structure is designed to support the CaterEase application, focusing on user management and booking services (catering/auditorium). It prioritizes authorization independence and clear security rules.\n\n*   `/users/{userId}`: Stores user profiles.  Path-based ownership ensures only the authenticated user can access their own profile. This provides Authorization Independence because no other documents need to be checked to determine ownership.\n*   `/users/{userId}/bookings/{bookingId}`: Stores bookings made by a specific user. This hierarchical path establishes clear ownership, making security rules straightforward. Since the booking documents are located under the user's document, authorization independence is achieved because the security rules only need to check `request.auth.uid` against the `{userId}`.\n*   `/catering_staff/{staffId}`: Stores information about catering staff members.  This collection is separate from user data to enforce different security rules (e.g., admin-only access). This structural segregation ensures that listing catering staff is not constrained by user-specific access rules, satisfying the QAP.\n*   `/bookings/{bookingId}`: A top-level collection for all bookings. This allows for easy public write access for new bookings without requiring user authentication upfront.\n*   `/messages/{messageId}`: A top-level collection for contact messages. This allows for public write access for new messages from the contact form."
   }
 }
