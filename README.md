@@ -10,6 +10,18 @@ CaterEase is a modern, fictional web application for a premium catering and even
 - **About Us:** Information about the company's mission, values, and team.
 - **Responsive Design:** A fully responsive layout that looks great on all devices, from desktops to mobile phones.
 
+## Tech Stack
+
+This project is built with a modern, component-based architecture using the following technologies:
+
+- **Framework:** [Next.js](https://nextjs.org/) (App Router)
+- **Language:** [TypeScript](https://www.typescriptlang.org/)
+- **Styling:** [Tailwind CSS](https://tailwindcss.com/)
+- **UI Components:** [ShadCN UI](https://ui.shadcn.com/)
+- **Icons:** [Lucide React](https://lucide.dev/)
+- **Form Management:** [React Hook Form](https://react-hook-form.com/) & [Zod](https://zod.dev/) for validation
+- **AI/Generative:** [Genkit](https://firebase.google.com/docs/genkit)
+
 ## Getting Started
 
 This is a Next.js project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
