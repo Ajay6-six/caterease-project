@@ -1,3 +1,82 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero",
+      "description": "Elegant outdoor dinner party setup at dusk",
+      "imageUrl": "https://images.unsplash.com/photo-1761933810117-96a760953688?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxlbGVnYW50JTIwZXZlbnR8ZW58MHx8fHwxNzYzNTY0MzExfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "elegant event"
+    },
+    {
+      "id": "service1",
+      "description": "Platter of gourmet appetizers",
+      "imageUrl": "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxnb3VybWV0JTIwZm9vZHxlbnwwfHx8fDE3NjM1MDE5OTZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "gourmet food"
+    },
+    {
+      "id": "service2",
+      "description": "Professionally set dining table for a wedding",
+      "imageUrl": "https://images.unsplash.com/photo-1714972383523-7c636d2f0e9b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx3ZWRkaW5nJTIwcmVjZXB0aW9ufGVufDB8fHx8MTc2MzU1MTU5N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "wedding reception"
+    },
+    {
+      "id": "service3",
+      "description": "Interior of a modern, empty auditorium",
+      "imageUrl": "https://images.unsplash.com/photo-1726377082323-d65ee6ef9504?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxhdWRpdG9yaXVtJTIwaW50ZXJpb3J8ZW58MHx8fHwxNzYzNDcwMDIxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "auditorium interior"
+    },
+    {
+      "id": "testimonial-avatar",
+      "description": "Happy couple at an event",
+      "imageUrl": "https://images.unsplash.com/photo-1501901609772-df0848060b33?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxoYXBweSUyMGNvdXBsZXxlbnwwfHx8fDE3NjM1Mzg1ODJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "happy couple"
+    },
+    {
+      "id": "about-team",
+      "description": "A diverse team of catering staff smiling",
+      "imageUrl": "https://images.unsplash.com/photo-1762994576930-7092db43ea27?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxjYXRlcmluZyUyMHRlYW18ZW58MHx8fHwxNzYzNTY0MzExfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "catering team"
+    },
+    {
+      "id": "contact-hero",
+      "description": "A stylish and modern restaurant interior",
+      "imageUrl": "https://images.unsplash.com/photo-1560130934-590b85fc08e7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxyZXN0YXVyYW50JTIwaW50ZXJpb3J8ZW58MHx8fHwxNzYzNTA3MjU1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "restaurant interior"
+    },
+    {
+      "id": "booking-confirmation",
+      "description": "A calendar with a checkmark on it, symbolizing a successful booking",
+      "imageUrl": "https://picsum.photos/seed/108/600/400",
+      "imageHint": "booking confirmed"
+    },
+    {
+      "id": "auditorium-large",
+      "description": "A large, elegant auditorium with a stage",
+      "imageUrl": "https://images.unsplash.com/photo-1718224326658-489bbfbeb2ca?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxsYXJnZSUyMGF1ZGl0b3JpdW18ZW58MHx8fHwxNzYzNTY0MzEyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "large auditorium"
+    },
+    {
+      "id": "auditorium-small",
+      "description": "A small, intimate meeting room",
+      "imageUrl": "https://images.unsplash.com/photo-1503423571797-2d2bb372094a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxtZWV0aW5nJTIwcm9vbXxlbnwwfHx8fDE3NjM0NTY0OTl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "meeting room"
+    },
+    {
+      "id": "catering-corporate",
+      "description": "Buffet line at a corporate event",
+      "imageUrl": "https://images.unsplash.com/photo-1671612451404-f4f8fc5fe25e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb3Jwb3JhdGUlMjBjYXRlcmluZ3xlbnwwfHx8fDE3NjM1NjQzMTF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "corporate catering"
+    },
+    {
+      "id": "catering-wedding",
+      "description": "A beautiful wedding cake",
+      "imageUrl": "https://images.unsplash.com/photo-1632396690014-cf7a0a2f3bbb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8d2VkZGluZyUyMGNha2V8ZW58MHx8fHwxNzYzNTUwNDE0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "wedding cake"
+    },
+    {
+      "id": "catering-private",
+      "description": "A chef plating a dish for a private dinner",
+      "imageUrl": "https://images.unsplash.com/photo-1614706250649-b5ccfc837688?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxwcml2YXRlJTIwY2hlZnxlbnwwfHx8fDE3NjM1NjQzMTF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "private chef"
+    }
+  ]
 }
